@@ -1,18 +1,63 @@
-# OpenLayers + Vite
 
-This example demonstrates how the `ol` package can be used with [Vite](https://vitejs.dev/).
 
-To get started, run the following (requires Node 14+):
+ÉTAPE 1 — Restaurer la base de données PostgreSQL
+--------------------------------------------------------------------------------------
 
-    npx create-ol-app my-app --template vite
+1. Ouvrir pgAdmin
+2. Créer une nouvelle base de données nommée : yverdon
+3. Clic droit sur la base "yverdon" → Restore... --> prendre le fichier data_base.sql du projet
+4. Vérifier que l'extension PostGIS est activée sur la base :
+   Dans pgAdmin → Query Tool sur la base yverdon, exécuter :
 
-Then change into your new `my-app` directory and start a development server (available at http://localhost:5173):
+      CREATE EXTENSION IF NOT EXISTS postgis;
 
-    cd my-app
-    npm start
+ÉTAPE 2 — Lancer le backend Flask
+--------------------------------------------------------------------------------------
 
-To generate a build ready for production:
+1. Ouvrir un terminal (UV) et se placer dans le dossier backend du projet :
 
-    npm run build
+      cd chemin.../projet
 
-Then deploy the contents of the `dist` directory to your server.  You can also run `npm run serve` to serve the results of the `dist` directory for preview.
+2. Installer les dépendances Python :
+
+      déjà présente sur UV
+	  
+	  pour conda : pip install "extension nécessaire"
+
+3. Lancer le serveur Flask :
+
+      python flask_backend.py
+
+4. Le backend est accessible sur : http://localhost:5000
+   Laisser ce terminal ouvert.
+
+
+
+ÉTAPE 3 — Lancer le frontend
+--------------------------------------------------------------------------------------
+
+1. Ouvrir un NOUVEAU terminal (pas besoin de UV) et se placer dans le dossier frontend du projet :
+
+     cd chemin.../projet
+
+2. Installer les dépendances Node.js :
+
+      npm install
+
+3. Lancer le frontend :
+
+      npm start
+
+4. Ouverture du site via :
+	http://localhost:5173/ (c'est l'adresse de base du bundler Vite)
+
+INFORMATIONS BASE DE DONNÉES
+--------------------------------------------------------------------------------------
+
+  Hôte     : localhost
+  Port     : 5432
+  Nom      : yverdon
+  User     : postgres
+  Password : postgres
+
+
